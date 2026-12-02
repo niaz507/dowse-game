@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dowse · a spring, somewhere</title>
+  <meta name="description" content="Dowse, a game by Niazur Rahman. A spring is hidden on the cloth. Move the rod, read the hum, and sink the well. Eight plots.">
+  <meta name="author" content="Niazur Rahman">
+  <meta name="theme-color" id="themeColor" content="#F4E6D6">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,500..700,30..100;1,9..144,480..600,20..60&family=Newsreader:ital,opsz,wght@0,6..72,400..560;1,6..72,400..560&family=Sono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      var theme = "light";
+      try {
+        var saved = localStorage.getItem("dowse-theme");
+        if (saved === "light" || saved === "night") theme = saved;
+        else if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) theme = "night";
+      } catch (e) {}
+      var query = "";
+      try { query = new URLSearchParams(location.search).get("theme") || ""; } catch (e) {}
+      if (query === "night" || query === "light") theme = query;
+      document.documentElement.setAttribute("data-theme", theme);
+      document.documentElement.style.colorScheme = theme === "night" ? "dark" : "light";
+      var meta = document.getElementById("themeColor");
+      if (meta) meta.setAttribute("content", theme === "night" ? "#26141C" : "#F4E6D6");
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the cloth</a>
+  <main id="main" tabindex="-1">
+    <noscript>
+      <p class="noscript wrap">JavaScript is off, so the rod cannot be read.</p>
+    </noscript>
+
+    <div id="play">
+      <header class="mast wrap">
+        <div class="mast-title">
+          <h1 class="wordmark">Dowse</h1>
+          <p class="dek">A spring lies somewhere on the cloth. You are not told where.</p>
+        </div>
+        <button type="button" class="text-btn" id="themeToggle" aria-pressed="false" aria-label="Switch to night">
+          <span class="when-day">Night</span>
+          <span class="when-night">Day</span>
+        </button>
+      </header>
+
+      <div class="spread wrap">
+        <div class="column">
+        <section class="notes" aria-labelledby="plot-name">
+          <p class="kicker fig" id="kicker" aria-hidden="true">01 / 08</p>
+          <h2 id="plot-name" tabindex="-1">
+            <span class="sr-only" id="round-sr">Round 1 of 8.</span>
+            <span id="plot-visible">Lower orchard</span>
+          </h2>
+          <p class="lede" id="lede">The cloth is warm. The spring is not marked.</p>
+          <p class="quiet" id="quiet">Walking lies a little. Holding still lies less.</p>
+          <p class="verdict" id="verdict" tabindex="-1" hidden>
+            <span class="verdict-score fig" id="verdict-score"></span>
+            <span class="verdict-note" id="verdict-note"></span>
+          </p>
+          <div class="hold-row">
+            <p class="holds" id="holds">
+              <span class="holds-label fig">Holds</span>
+              <span class="pits" id="pits" aria-hidden="true"></span>
+            </p>
+            <p class="so-far fig" id="so-far">So far 0</p>
+          </div>
+        </section>
+
+        <div class="controls">
+          <div class="actions">
+            <button type="button" class="hold" id="hold">Hold still</button>
+            <button type="button" class="sink" id="commit">Sink the well</button>
+          </div>
+          <p class="hint" id="hint">Drag the rod, or use the arrows. Shift takes a longer step. Space holds it still. Enter sinks the well. The knot is the spot you sink.</p>
+          <div class="seed-row">
+            <label class="fig" for="seed">Plot</label>
+            <input id="seed" class="fig" spellcheck="false" autocapitalize="off" autocomplete="off" enterkeyhint="go" value="orchard">
+          </div>
+          <p class="seed-note">Enter starts this plot from the first cloth. The same word plants the same springs.</p>
+        </div>
+        </div>
+
+        <div class="field-wrap">
+          <div id="field" class="field is-seeking" tabindex="0" aria-label="The cloth" aria-describedby="hint">
+            <svg class="sheet" viewBox="0 0 100 100" aria-hidden="true">
+              <defs>
+                <filter id="stain" x="-70%" y="-70%" width="240%" height="240%" color-interpolation-filters="sRGB">
+                  <feGaussianBlur stdDeviation="0.7"/>
+                </filter>
+              </defs>
+              <g class="weave">
+                <path d="M6 9H94M8 16H90M4 24H97M11 31H88M5 39H96M9 47H92M4 56H97M7 64H93M6 73H95M10 81H89M5 89H96"/>
+              </g>
+              <rect class="hem" x="1.4" y="1.4" width="97.2" height="97.2"/>
+              <rect class="hem hem-inner" x="3.5" y="3.5" width="93" height="93"/>
+              <g id="hum" filter="url(#stain)"></g>
+              <g id="marks"></g>
+              <g id="rod">
+                <path id="tine-l" class="rod-tine"/>
+                <path id="tine-r" class="rod-tine"/>
+                <path id="handle" class="rod-handle" d="M 0 0.4 C 1.1 4.6, -0.9 8.8, 0.3 13.2"/>
+                <circle id="knot" class="rod-knot" cx="0" cy="0" r="1.15"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="proof wrap" id="proof" hidden aria-labelledby="rank">
+      <p class="kicker fig">Proof</p>
+      <h1 class="rank" id="rank" tabindex="-1">Dry ground</h1>
+      <p class="total-line">
+        <span class="score fig" id="total">0</span>
+        <span class="outof">out of 1000</span>
+      </p>
+      <div class="share">
+        <label class="sr-only" for="share-line">Result to copy</label>
+        <input id="share-line" class="fig" readonly spellcheck="false" value="Dowse 0/1000 · Dry ground">
+        <div class="share-actions">
+          <button type="button" class="hold" id="copy">Copy</button>
+          <button type="button" class="hold" id="share-btn" hidden>Share</button>
+        </div>
+      </div>
+      <p class="best-line" id="best-line"></p>
+      <ol class="proof-list" id="proof-list"></ol>
+      <div class="actions proof-actions">
+        <button type="button" class="hold" id="again">Walk it again</button>
+        <button type="button" class="sink" id="fresh">A new plot</button>
+      </div>
+    </section>
+
+    <p class="sr-only" id="live" aria-live="polite"></p>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <a href="https://www.niazur.me">Designed by Niazur Rahman</a>
+      <p class="fig" id="footer-best">Best · none yet</p>
+    </div>
+  </footer>
+
+  <script src="field.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

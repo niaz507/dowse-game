@@ -1,0 +1,9 @@
+{
+  "name": "dowse",
+  "private": true,
+  "description": "A dowsing game by Niazur Rahman.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT"
+}
